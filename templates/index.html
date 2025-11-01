@@ -1,0 +1,90 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fake Profile Detection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- bootstrap CDN (works offline only if internet available) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h1 class="mb-4">Fake Profile Detection</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('predict') }}" method="post" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Followers count</label>
+        <input type="number" step="1" name="followers_count" class="form-control" value="{{ inputs.followers_count if inputs }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Following count</label>
+        <input type="number" step="1" name="following_count" class="form-control" value="{{ inputs.following_count if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Posts count</label>
+        <input type="number" name="posts_count" class="form-control" value="{{ inputs.posts_count if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Account age (days)</label>
+        <input type="number" name="account_age_days" class="form-control" value="{{ inputs.account_age_days if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Bio length (chars)</label>
+        <input type="number" name="bio_length" class="form-control" value="{{ inputs.bio_length if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Verified (0 or 1)</label>
+        <input type="number" name="verified" min="0" max="1" class="form-control" value="{{ inputs.verified if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Avg likes</label>
+        <input type="number" name="avg_likes" step="0.1" class="form-control" value="{{ inputs.avg_likes if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Avg comments</label>
+        <input type="number" name="avg_comments" step="0.1" class="form-control" value="{{ inputs.avg_comments if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Has URL (0 or 1)</label>
+        <input type="number" name="has_url" min="0" max="1" class="form-control" value="{{ inputs.has_url if inputs }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Posting frequency (per week)</label>
+        <input type="number" step="0.1" name="posting_frequency_per_week" class="form-control" value="{{ inputs.posting_frequency_per_week if inputs }}">
+      </div>
+
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Predict</button>
+      </div>
+    </form>
+
+    {% if result %}
+      <div class="mt-4">
+        <h3>Prediction result: 
+          {% if result == 'Fake' %}
+            <span class="badge bg-danger">Fake</span>
+          {% else %}
+            <span class="badge bg-success">Genuine</span>
+          {% endif %}
+        </h3>
+      </div>
+    {% endif %}
+
+    <hr class="my-4">
+    
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
